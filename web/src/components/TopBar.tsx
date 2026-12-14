@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import type { DpoRole, Portfolio, ThemeMode } from "../types";
 import { DPO_ROLES } from "../data/presets";
 import { BuildingIcon, KeyboardIcon, LockIcon, ThemeIcon } from "./Icons";
@@ -32,6 +32,23 @@ export function TopBar({
   onCycleTheme,
   onOpenShortcuts,
 }: TopBarProps) {
+  const [calmMode, setCalmMode] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem("pycentric_calm_mode") === "true";
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.calm = calmMode ? "true" : "false";
+    try {
+      window.localStorage.setItem("pycentric_calm_mode", String(calmMode));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [calmMode]);
+
   return (
     <header className="topbar" aria-label="Tenant and Session Controls">
       <div className="topbar-left">
@@ -87,6 +104,16 @@ export function TopBar({
           />
           <span>{apiOnline ? "API Connected" : "Local Fallback"}</span>
         </div>
+
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={() => setCalmMode((prev) => !prev)}
+          aria-pressed={calmMode}
+          title="Calm Mode (reduce motion & saturate)"
+        >
+          <span>{calmMode ? "Calm: On" : "Calm"}</span>
+        </button>
 
         <button
           type="button"
