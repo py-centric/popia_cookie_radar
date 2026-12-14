@@ -1,0 +1,48 @@
+"""Typer CLI for POPIA Cookie Radar enforcing [INV-STDOUT-JSON]."""
+
+from __future__ import annotations
+
+import json
+import sys
+
+import typer
+
+from popia_cookie_radar.domain.engine import compute_platform_pricing, execute_scan_domain_cookies
+from popia_cookie_radar.domain.models import EvaluationRequestDTO
+
+app = typer.Typer(
+    help="POPIA Cookie Radar: SA SME PAIA and POPIA Cookie and Privacy-Notice Auto-Scanner Widget"
+)
+
+
+@app.command("doctor")
+def doctor() -> None:
+    """Emit machine-readable health status to stdout."""
+    payload = {"status": "ok", "service": "popia_cookie_radar", "license": "MIT"}
+    sys.stdout.write(json.dumps(payload) + "\n")
+
+
+@app.command("pricing")
+def pricing() -> None:
+    """Emit canonical ZAR-cent pricing tier JSON to stdout."""
+    sys.stdout.write(compute_platform_pricing().model_dump_json() + "\n")
+
+
+@app.command("evaluate")
+def evaluate(
+    workspace_id: str = typer.Option("demo-ws", help="Workspace identifier"),
+    target_ref: str = typer.Option("https://example.co.za", help="Target reference"),
+    quantity: int = typer.Option(1, min=1, help="Batch quantity"),
+) -> None:
+    """Run core domain evaluation and print JSON receipt to stdout."""
+    req = EvaluationRequestDTO(
+        workspace_id=workspace_id,
+        target_ref=target_ref,
+        quantity=quantity,
+    )
+    receipt = execute_scan_domain_cookies(req)
+    sys.stdout.write(receipt.model_dump_json() + "\n")
+
+
+if __name__ == "__main__":
+    app()

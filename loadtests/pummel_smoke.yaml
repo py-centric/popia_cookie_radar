@@ -1,0 +1,13 @@
+execution:
+  - concurrency: 4
+    ramp-up: 1s
+    hold-for: 2s
+    scenario: popia_cookie_radar_smoke
+
+scenarios:
+  popia_cookie_radar_smoke:
+    requests:
+      - url: http://127.0.0.1:19112/health
+        method: GET
+      - url: http://127.0.0.1:19112/v1/pricing
+        method: GET

@@ -1,0 +1,23 @@
+[Unit]
+Description=POPIA Cookie Radar service (HostAfrica C5 rootless Quadlet)
+After=network-online.target
+
+[Container]
+Image=ghcr.io/py-centric/popia_cookie_radar:v0.1.0
+AutoUpdate=registry
+ExecStartPre=/usr/bin/podman image prune -f
+PublishPort=127.0.0.1:8011:8000
+ReadOnly=true
+SecurityLabelDisable=false
+DropCapability=ALL
+NoNewPrivileges=true
+Environment=HOST=0.0.0.0
+Environment=PORT=8000
+
+[Service]
+Restart=always
+RestartSec=5
+MemoryMax=1024M
+
+[Install]
+WantedBy=default.target

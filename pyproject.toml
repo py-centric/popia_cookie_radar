@@ -1,0 +1,39 @@
+[project]
+name = "popia_cookie_radar"
+version = "1.0.0"
+description = "POPIA Cookie Radar - SA SME PAIA and POPIA Cookie and Privacy-Notice Auto-Scanner Widget"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+  "litestar>=2.14.0",
+  "pydantic>=2.10.0",
+  "typer>=0.15.0",
+  "rich>=13.9.0",
+  "httpx>=0.28.0",
+]
+
+[project.scripts]
+popia_cookie_radar = "popia_cookie_radar.cli.main:app"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-cov>=6.0.0",
+  "ruff>=0.9.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.26.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/popia_cookie_radar"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

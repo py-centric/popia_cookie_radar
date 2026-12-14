@@ -1,0 +1,80 @@
+1
+00:00:00,000 --> 00:00:02,800
+Welcome to POPIA Cookie Radar,
+PyCentric's sovereign enterprise
+
+2
+00:00:02,800 --> 00:00:05,300
+privacy and consent compliance
+platform for South African
+
+3
+00:00:05,300 --> 00:00:07,924
+organizations.
+
+4
+00:00:08,344 --> 00:00:11,777
+From the executive compliance radar,
+Information Officers switch across
+
+5
+00:00:11,777 --> 00:00:15,210
+multi-tenant domain portfolios and
+DPO RBAC roles with live SQLite WAL
+
+6
+00:00:15,210 --> 00:00:18,643
+telemetry.
+
+7
+00:00:19,063 --> 00:00:22,540
+In the Live Domain Scanner, we detect
+pre-consent marketing violations,
+
+8
+00:00:22,540 --> 00:00:26,017
+classify cookies across strictly
+necessary, analytics, and marketing
+
+9
+00:00:26,017 --> 00:00:29,494
+categories, and flag transborder
+flows.
+
+10
+00:00:29,914 --> 00:00:34,072
+The POPIA Scorecard maps technical
+evidence directly to Sections 11, 19,
+
+11
+00:00:34,072 --> 00:00:38,230
+51, and 72, while every scan mints an
+immutable SHA-256 receipt in the
+
+12
+00:00:38,230 --> 00:00:42,389
+Evidence Vault.
+
+13
+00:00:42,809 --> 00:00:46,060
+Our Consent Banner Generator enforces
+zero pre-checked optional toggles by
+
+14
+00:00:46,060 --> 00:00:49,311
+design, and Regulator Audit Reports
+export instantly in Markdown, JSON,
+
+15
+00:00:49,311 --> 00:00:52,562
+and CSV.
+
+16
+00:00:52,982 --> 00:00:56,740
+Finally, POPIA Cookie Radar supports
+Obsidian Dark, Daylight Ivory, and
+
+17
+00:00:56,740 --> 00:01:00,498
+High-Contrast AAA themes with full
+keyboard shortcuts.
