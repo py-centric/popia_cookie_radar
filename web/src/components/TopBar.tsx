@@ -107,6 +107,7 @@ export function TopBar({
 
         <button
           type="button"
+          data-testid="calm-mode-toggle"
           className="btn-secondary"
           onClick={() => setCalmMode((prev) => !prev)}
           aria-pressed={calmMode}
